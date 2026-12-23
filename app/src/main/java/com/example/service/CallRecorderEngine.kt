@@ -123,6 +123,7 @@ class CallRecorderEngine(private val context: Context) {
         return listOf(
             preferred,
             AudioSourceOption.VOICE_RECOGNITION,
+            AudioSourceOption.CAMCORDER,
             AudioSourceOption.VOICE_COMMUNICATION,
             AudioSourceOption.MIC
         ).distinct()
@@ -132,6 +133,7 @@ class CallRecorderEngine(private val context: Context) {
         return when (option) {
             AudioSourceOption.VOICE_CALL -> MediaRecorder.AudioSource.VOICE_CALL
             AudioSourceOption.VOICE_RECOGNITION -> MediaRecorder.AudioSource.VOICE_RECOGNITION
+            AudioSourceOption.CAMCORDER -> MediaRecorder.AudioSource.CAMCORDER
             AudioSourceOption.VOICE_COMMUNICATION -> MediaRecorder.AudioSource.VOICE_COMMUNICATION
             AudioSourceOption.MIC -> MediaRecorder.AudioSource.MIC
         }

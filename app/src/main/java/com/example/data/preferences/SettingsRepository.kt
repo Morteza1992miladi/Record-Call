@@ -101,6 +101,10 @@ class SettingsRepository(private val context: Context) {
         context.recordCallDataStore.edit { it[Keys.MIN_DURATION_SECONDS] = seconds.coerceIn(0, 60) }
     }
 
+    suspend fun setAutoSpeakerphoneHint(enabled: Boolean) {
+        context.recordCallDataStore.edit { it[Keys.AUTO_SPEAKERPHONE_HINT] = enabled }
+    }
+
     suspend fun setShowPostCallNotification(enabled: Boolean) {
         context.recordCallDataStore.edit { it[Keys.POST_CALL_NOTIFICATION] = enabled }
     }

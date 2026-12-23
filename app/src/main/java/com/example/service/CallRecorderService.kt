@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
 import android.os.Build
 import android.os.IBinder
 import android.os.SystemClock
@@ -67,6 +69,8 @@ class CallRecorderService : Service() {
     private var currentSourceOption: AudioSourceOption = AudioSourceOption.VOICE_RECOGNITION
     private var startedWallMillis: Long = 0L
     private var startedElapsedRealtime: Long = 0L
+    private var didEnableSpeakerphone: Boolean = false
+    private var previousSpeakerphoneOn: Boolean = false
 
     override fun onCreate() {
         super.onCreate()
@@ -228,6 +232,10 @@ class CallRecorderService : Service() {
             startedWallMillis = info.startedAtMillis
             startedElapsedRealtime = SystemClock.elapsedRealtime()
 
+            if (!isManualMemo && settings.autoSpeakerphoneHint) {
+                enableSpeakerphoneSafely()
+            }
+
             val title = when {
                 isManualMemo -> "در حال ضبط یادداشت صوتی"
                 contactName.isNotBlank() -> "در حال ضبط: $contactName"
@@ -296,6 +304,7 @@ class CallRecorderService : Service() {
             (SystemClock.elapsedRealtime() - startedElapsedRealtime).coerceAtLeast(0L)
         } else 0L
         val (tempFile, engineElapsed) = engine.stopRecording()
+        restoreSpeakerphoneSafely()
         val elapsedMillis = if (elapsedRealtimeMs > 0L) elapsedRealtimeMs else engineElapsed
 
         val direction = currentDirection
@@ -432,10 +441,46 @@ class CallRecorderService : Service() {
         delayedStartJob?.cancel()
         meterJob?.cancel()
         engine.cancelRecording()
+        restoreSpeakerphoneSafely()
         startedElapsedRealtime = 0L
         startedWallMillis = 0L
         _activeState.value = ActiveRecordingState()
         stopSelfCleanly()
+    }
+
+    private fun enableSpeakerphoneSafely() {
+        runCatching {
+            val am = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val speaker = am.availableCommunicationDevices
+                    .firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+                if (speaker != null && am.communicationDevice?.type != AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) {
+                    didEnableSpeakerphone = am.setCommunicationDevice(speaker)
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                previousSpeakerphoneOn = am.isSpeakerphoneOn
+                if (!previousSpeakerphoneOn) {
+                    @Suppress("DEPRECATION")
+                    am.isSpeakerphoneOn = true
+                    didEnableSpeakerphone = true
+                }
+            }
+        }
+    }
+
+    private fun restoreSpeakerphoneSafely() {
+        if (!didEnableSpeakerphone) return
+        didEnableSpeakerphone = false
+        runCatching {
+            val am = getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                am.clearCommunicationDevice()
+            } else {
+                @Suppress("DEPRECATION")
+                am.isSpeakerphoneOn = previousSpeakerphoneOn
+            }
+        }
     }
 
     private fun startForegroundSafely(notification: android.app.Notification): Boolean {
@@ -467,6 +512,7 @@ class CallRecorderService : Service() {
             engine.cancelRecording()
             _activeState.value = ActiveRecordingState()
         }
+        restoreSpeakerphoneSafely()
         serviceScope.cancel()
         super.onDestroy()
     }

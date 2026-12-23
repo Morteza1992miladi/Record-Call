@@ -120,6 +120,11 @@ enum class AudioSourceOption(
         titleFa = "تشخیص صدا (پیشنهادی شیائومی)",
         subtitleFa = "کمترین نویز و بهترین کیفیت روی 11T Pro"
     ),
+    CAMCORDER(
+        id = "camcorder",
+        titleFa = "میکروفون دوگانه (ضبط بلندگو)",
+        subtitleFa = "ضبط بسیار شفاف هر دو طرف روی اسپیکر بدون حذف صدا"
+    ),
     VOICE_CALL(
         id = "voice_call",
         titleFa = "خط تماس دوطرفه (Voice Call)",

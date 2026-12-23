@@ -82,6 +82,7 @@ fun SettingsScreen(
     onSelectAutoRecordRule: (AutoRecordRule) -> Unit,
     onSelectFormatPreset: (AudioFormatPreset) -> Unit,
     onSelectAudioSource: (AudioSourceOption) -> Unit,
+    onToggleAutoSpeakerphone: (Boolean) -> Unit,
     onChangeStartDelay: (Int) -> Unit,
     onChangeMinDuration: (Int) -> Unit,
     onSelectAutoDeletePolicy: (AutoDeletePolicy) -> Unit,
@@ -264,6 +265,15 @@ fun SettingsScreen(
                         value = settings.audioSource.titleFa,
                         onClick = { showSourceDialog = true },
                         testTag = "settings_source_row"
+                    )
+                    SettingsDivider()
+                    SettingsSwitchRow(
+                        icon = Icons.Filled.Call,
+                        title = "بلندگوی خودکار هنگام ضبط تماس",
+                        subtitle = "در شیائومی 11T Pro بدون روت، برای ضبط واضح صدای هر دو طرف اسپیکر را موقتاً روشن می‌کند",
+                        checked = settings.autoSpeakerphoneHint,
+                        onCheckedChange = onToggleAutoSpeakerphone,
+                        testTag = "settings_auto_speaker_switch"
                     )
                 }
             }

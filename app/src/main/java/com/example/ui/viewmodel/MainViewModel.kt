@@ -185,6 +185,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { settingsRepo.setMinDurationSeconds(seconds) }
     }
 
+    fun setAutoSpeakerphoneHint(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepo.setAutoSpeakerphoneHint(enabled)
+            _uiMessages.tryEmit(
+                if (enabled) "بلندگوی خودکار برای ضبط شفاف دوطرفه فعال شد"
+                else "بلندگوی خودکار خاموش شد"
+            )
+        }
+    }
+
     fun setShowPostCallNotification(enabled: Boolean) {
         viewModelScope.launch { settingsRepo.setShowPostCallNotification(enabled) }
     }

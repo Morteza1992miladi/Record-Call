@@ -336,6 +336,7 @@ fun RecordCallRoot(
                                 onSelectAutoRecordRule = viewModel::setAutoRecordRule,
                                 onSelectFormatPreset = viewModel::setFormatPreset,
                                 onSelectAudioSource = viewModel::setAudioSource,
+                                onToggleAutoSpeakerphone = viewModel::setAutoSpeakerphoneHint,
                                 onChangeStartDelay = viewModel::setStartDelaySeconds,
                                 onChangeMinDuration = viewModel::setMinDurationSeconds,
                                 onSelectAutoDeletePolicy = viewModel::setAutoDeletePolicy,
