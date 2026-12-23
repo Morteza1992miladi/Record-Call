@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ریکورد کال</string>
+    <string name="notification_channel_service">سرویس ضبط خودکار تماس</string>
+    <string name="notification_channel_service_desc">نمایش وضعیت فعال بودن ضبط خودکار در پس‌زمینه</string>
+    <string name="notification_channel_recording">ضبط فعال تماس</string>
+    <string name="notification_channel_recording_desc">اعلان هنگام ضبط شدن تماس</string>
+    <string name="notification_channel_saved">تماس‌های ذخیره‌شده</string>
+    <string name="notification_channel_saved_desc">اعلان پس از پایان و ذخیره هر تماس</string>
+    <string name="accessibility_service_description">کمک به تشخیص دقیق‌تر وضعیت تماس و بهبود ضبط صدا روی گوشی‌های شیائومی و اندروید جدید</string>
+</resources>

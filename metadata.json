@@ -1,0 +1,6 @@
+{
+  "name": "ریکورد کال",
+  "description": "برنامه حرفه‌ای ضبط خودکار و دستی تماس با کیفیت بالا، حجم بهینه و ذخیره مستقیم در پوشه فایل منیجر — بهینه برای شیائومی ۱۱ تی پرو",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
