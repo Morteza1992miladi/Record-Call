@@ -83,7 +83,7 @@
         <!-- Optional Accessibility helper for improved Xiaomi MIUI/HyperOS call detection -->
         <service
             android:name=".service.CallAccessibilityService"
-            android:exported="false"
+            android:exported="true"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
